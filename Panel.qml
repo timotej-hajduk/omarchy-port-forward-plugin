@@ -542,14 +542,18 @@ Panel {
 
             FormField {
               width: parent.width
-              label: "SSH host (from ~/.ssh/config or user@host)"
-              TextField {
+              label: "SSH host"
+              Loader {
                 width: parent.width
-                foreground: root.foreground
-                placeholderText: "e.g. foundry"
-                text: root.draftTarget
-                onTextChanged: root.draftTarget = text
-                Keys.onEscapePressed: root.closeForm()
+                active: root.formMode
+                sourceComponent: SshHostPicker {
+                  configPath: svc.home + "/.ssh/config"
+                  foreground: root.foreground
+                  fontFamily: root.fontFamily
+                  target: root.draftTarget
+                  onEdited: function(host) { root.draftTarget = host }
+                  Keys.onEscapePressed: root.closeForm()
+                }
               }
             }
 
@@ -733,6 +737,7 @@ Panel {
         Text {
           Layout.fillWidth: true
           text: svc.forwardTitle(fwdRow.forward)
+          textFormat: Text.PlainText
           color: root.foreground
           font.family: root.fontFamily
           font.pixelSize: Style.font.body

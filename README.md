@@ -38,11 +38,16 @@ colliding with a retry. No `ssh -L …` terminal to babysit.
 - "Active" is only shown once the local port is actually listening, so a host
   stuck connecting is never mislabelled as up.
 
-Each forward is: an optional label, a local port, an SSH host (any name from
-`~/.ssh/config`, or `user@host`), a remote bind host (default `localhost`), a
-remote port, an optional autostart flag, and optional extra `ssh` options
-(e.g. `-J bastion`). Extra options are split on whitespace — an option that
-needs embedded spaces (like a quoted `ProxyCommand`) belongs in
+Add or edit a forward to search the `Host` aliases in `~/.ssh/config`. The picker
+refreshes each time the form opens, follows static `Include` paths and globs,
+and respects each `Host` line's exclusions. SSH uses the selected alias to resolve
+the hostname, user, port, and identity. Choose **Enter manually…** for another
+destination such as `user@host`. With no named hosts, the text field opens directly.
+
+Each forward also has an optional label, a local port, a remote bind host
+(default `localhost`), a remote port, an optional autostart flag, and optional
+extra `ssh` options (e.g. `-J bastion`). Extra options are split on whitespace.
+An option that needs embedded spaces (like a quoted `ProxyCommand`) belongs in
 `~/.ssh/config` instead.
 
 The underlying command is:
@@ -107,6 +112,7 @@ journalctl --user -u omarchy-pf-<id>
 ## Requirements
 
 - `ssh` on `PATH` (OpenSSH client)
+- Python 3 for SSH host discovery
 - systemd user session (`systemd-run --user`, `systemctl --user`, `journalctl`)
 - `ss` (iproute2) for the "is the port listening yet" readiness check
 - Non-interactive SSH auth to your hosts (key + agent)
@@ -135,3 +141,4 @@ omarchy-shell port-forward toggleForward <id|label|localPort>
 - `manifest.json` — plugin manifest (`kind: bar-widget`, entry `Panel.qml`)
 - `Panel.qml` — bar button + popup panel, list rows, add/edit form, keyboard nav
 - `Service.qml` — systemd unit lifecycle, status polling/reconcile, JSON persistence
+- `SshHostPicker.qml` and `ssh_hosts.py` — SSH host selection and config discovery
