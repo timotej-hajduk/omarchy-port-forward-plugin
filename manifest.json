@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "port-forward",
   "name": "Port Forwarding",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "Ryan Hughes",
   "license": "MIT",
-  "repository": "https://github.com/omacom-io/omarchy-port-forward-plugin",
+  "repository": "https://github.com/timotej-hajduk/omarchy-port-forward-plugin",
   "description": "Manage SSH port forwards from the Omarchy bar: toggle tunnels on/off, edit destinations, and bounce a local port between remote hosts without keeping a terminal open.",
   "kinds": [
     "bar-widget"

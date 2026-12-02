@@ -8,7 +8,7 @@ open. Define forwards once, then flip them on/off from the bar.
 ## Install
 
 ```
-omarchy plugin add https://github.com/omacom-io/omarchy-port-forward-plugin.git --enable
+omarchy plugin add https://github.com/timotej-hajduk/omarchy-port-forward-plugin.git --enable
 ```
 
 Enable/disable later, or remove entirely, with:
